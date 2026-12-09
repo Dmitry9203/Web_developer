@@ -157,7 +157,7 @@ class Minesweeper {
         btn.removeAttribute("data-num");
 
         if (this.flags[r][c]) {
-            btn.textContent = "⚑";
+            btn.textContent = "F";
             btn.classList.add("flagged");
         }
     }
@@ -169,9 +169,9 @@ class Minesweeper {
 
         this.stopTimer();
         this.time = 0;
-        this.timerEl.textContent = "⏱ 0";
-        this.resetBtn.textContent = "🙂";
-        this.minesCounterEl.textContent = `💣 ${this.minesCount}`;
+        this.timerEl.textContent = "Time 0";
+        this.resetBtn.textContent = "Res";
+        this.minesCounterEl.textContent = `Boom ${this.minesCount}`;
 
         // Матрицы
         this.board = [];
@@ -258,7 +258,7 @@ class Minesweeper {
         this.timerInterval = setInterval(() => {
             if (this.gameOver) return;
             this.time++;
-            this.timerEl.textContent = `⏱ ${this.time}`;
+            this.timerEl.textContent = `Time ${this.time}`;
         }, 1000);
     }
 
@@ -339,14 +339,14 @@ class Minesweeper {
                 if (this.flags[r][c]) flagCount++;
             }
         }
-        this.minesCounterEl.textContent = `💣 ${this.minesCount - flagCount}`;
+        this.minesCounterEl.textContent = `Boom ${this.minesCount - flagCount}`;
     }
 
     // Конец игры
     loseGame() {
         this.gameOver = true;
         this.stopTimer();
-        this.resetBtn.textContent = "😵";
+        this.resetBtn.textContent = "Dead";
 
         for (let r = 0; r < this.rows; r++) {
             for (let c = 0; c < this.cols; c++) {
@@ -359,13 +359,13 @@ class Minesweeper {
                     } else {
                         cell.classList.add("mine-visible");
                     }
-                    btn.textContent = "💣";
+                    btn.textContent = "Boom";
                     btn.disabled = true;
                 }
             }
         }
 
-        setTimeout(() => alert("Вы подорвались на мине! 💥"), 50);
+        setTimeout(() => alert("Вы подорвались на мине!"), 50);
     }
 
     checkWin() {
@@ -376,8 +376,8 @@ class Minesweeper {
         }
         this.gameOver = true;
         this.stopTimer();
-        this.resetBtn.textContent = "😎";
-        setTimeout(() => alert(`Победа! Вы победили за ${this.time} секунд! 🎉`), 50);
+        this.resetBtn.textContent = "Win";
+        setTimeout(() => alert(`Победа! Вы победили за ${this.time} секунд!`), 50);
     }
 }
 
